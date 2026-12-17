@@ -39,6 +39,9 @@
         .tool input[type=range] { width: 100%; accent-color: var(--gold); }
         .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; padding: 16px; text-align: center; background: var(--ground); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); cursor: pointer; transition: background .2s; }
+        @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 900; font-display: swap; src: url('fonts/montserrat-latin-900-normal.woff2') format('woff2'); }
+        .tool [hidden] { display: none !important; }
+        .brand-seg label { min-height: 54px; font-size: 12px; }
         .drop:hover, .drop.over { background: var(--surface-raised); }
         .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
         .drop b { font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
@@ -81,6 +84,10 @@
             </div>
 
             <form class="tool__controls" id="form" onsubmit="return false">
+                <div class="seg brand-seg" role="radiogroup" aria-label="Marke">
+                    <label><input type="radio" name="brand" value="sdz" checked>Sand der Zeit</label>
+                    <label><input type="radio" name="brand" value="ij">Iraner Jones</label>
+                </div>
                 <details class="step" open>
                     <summary><span>I</span>Szene</summary>
                     <div class="step__body">
@@ -105,11 +112,15 @@
                         <div class="field"><label for="l2">Zeile 2 · groß</label><input type="text" id="l2" value="Entschlüsselt"></div>
                         <div class="field"><div class="row"><label for="tsize1">Größe Zeile 1</label><output data-for="tsize1"></output></div><input type="range" id="tsize1" min="30" max="200" value="70"></div>
                         <div class="field"><div class="row"><label for="tsize2">Größe Zeile 2</label><output data-for="tsize2"></output></div><input type="range" id="tsize2" min="30" max="200" value="70"></div>
-                        <div class="field"><label for="color2">Farbe Zeile 2 / Balken</label><select id="color2"><option value="gold">Gold</option><option value="ink">Sand</option></select></div>
+                        <div class="field"><span class="lbl">Ausrichtung</span><div class="seg" role="radiogroup" aria-label="Ausrichtung">
+                            <label><input type="radio" name="align" value="left">Links</label>
+                            <label><input type="radio" name="align" value="center">Mittig</label>
+                        </div></div>
+                        <div class="field" id="color2Field"><label for="color2">Farbe Zeile 2 / Balken</label><select id="color2"><option value="gold">Gold</option><option value="ink">Sand</option></select></div>
                     </div>
                 </details>
 
-                <details class="step" open>
+                <details class="step" id="stepArt" open>
                     <summary><span>III</span>Art &amp; Siegel</summary>
                     <div class="step__body">
                         <div class="seg" role="radiogroup" aria-label="Art">
@@ -124,7 +135,7 @@
                     </div>
                 </details>
 
-                <details class="step">
+                <details class="step" id="stepCards">
                     <summary><span>IV</span>Tarotkarten</summary>
                     <div class="step__body">
                         <label class="drop"><input type="file" id="cards" accept="image/*" multiple><b>Bis zu 3 Karten wählen</b><small>oder hierher ziehen</small></label>
@@ -141,7 +152,7 @@
                 </details>
 
                 <details class="step" id="stepArrows">
-                    <summary><span>V</span>Pfeile</summary>
+                    <summary><span id="arrowNum">V</span>Pfeile</summary>
                     <div class="step__body">
                         <button type="button" class="btn btn-sm" id="arrowAdd" style="align-self:flex-start">Pfeil hinzufügen</button>
                         <span class="hint" id="arrowInfo"></span>
@@ -149,7 +160,7 @@
                             <div class="field"><div class="row"><label for="arot">Drehung</label><output data-for="arot" data-unit="°"></output></div><input type="range" id="arot" min="0" max="359" value="20"></div>
                             <div class="field"><div class="row"><label for="asize">Größe</label><output data-for="asize"></output></div><input type="range" id="asize" min="40" max="250" value="100"></div>
                             <div class="two">
-                                <div class="field"><label for="acolor">Farbe</label><select id="acolor"><option value="gold">Gold</option><option value="ink">Sand</option><option value="rost">Rost</option></select></div>
+                                <div class="field" id="acolorField"><label for="acolor">Farbe</label><select id="acolor"><option value="gold">Gold</option><option value="ink">Sand</option><option value="rost">Rost</option></select></div>
                                 <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-sm" id="arrowDel">Löschen</button></div>
                             </div>
                         </div>
@@ -161,7 +172,7 @@
         </div>
     </main>
 
-    <img id="logo" src="images/web/logo-mark.webp" alt="" hidden>
+    <img id="logo" src="images/web/logo-mark.webp" alt="" hidden style="display:none">
 
     <script type="module">
         const W = 1280, H = 720, M = 22;
@@ -221,7 +232,10 @@
             const head = new Path2D(); head.moveTo(ex + dx * 62, ey + dy * 62); head.lineTo(ex - dy * 40, ey + dx * 40); head.lineTo(ex + dy * 40, ey - dx * 40); head.closePath();
             return { shaft, head };
         };
-        const arrowColor = (a) => a.color === 'ink' ? C.ink : a.color === 'rost' ? C.rost : C.gold;
+        const IJ_RED = '#e03222';
+        const isCenter = () => document.querySelector('input[name=align]:checked')?.value === 'center';
+        const isIJ = () => document.querySelector('input[name=brand]:checked').value === 'ij';
+        const arrowColor = (a) => isIJ() ? IJ_RED : a.color === 'ink' ? C.ink : a.color === 'rost' ? C.rost : C.gold;
         const withArrow = (a, fn) => { ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.rot * Math.PI / 180); ctx.scale(a.scale, a.scale); fn(); ctx.restore(); };
         const drawArrow = (a) => withArrow(a, () => {
             const { shaft, head } = arrowGeom(), col = arrowColor(a);
@@ -283,7 +297,65 @@
         }
 
         // ── Layout (randlos, Headline in Balken) ──
+        // ── Iraner Jones (Montserrat, weiße Zeile, Zeile 2 im roten Kasten) ──
+        function drawIJ() {
+            ctx.fillStyle = '#0b0410'; ctx.fillRect(0, 0, W, H);
+            if (scene) {
+                drawScene(0, 0, W, H);
+            } else {
+                const g = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, 620);
+                g.addColorStop(0, 'rgba(70,20,90,0.9)'); g.addColorStop(1, 'rgba(70,20,90,0)');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '900 26px Montserrat, sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('LADE RECHTS EINE SZENE HOCH', W / 2, H * 0.36); ctx.textAlign = 'left';
+            }
+            const k = +$('dark').value / 100;
+            if (k > 0) {
+                const g = ctx.createLinearGradient(0, H * 0.35, 0, H);
+                g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${0.85 * k})`);
+                ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            }
+            const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, W * 0.75);
+            v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.45)');
+            ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+
+            const l1 = $('l1').value.trim().toUpperCase(), l2 = $('l2').value.trim().toUpperCase();
+            const ts1 = +$('tsize1').value / 100, ts2 = +$('tsize2').value / 100, maxW = W * 0.9;
+            const fit = (text, size) => { do { ctx.font = `900 ${size}px Montserrat`; size -= 2; } while (size > 20 && ctx.measureText(text).width > maxW); return size + 2; };
+            const s2 = fit(l2 || 'M', Math.round(150 * ts2)), s1 = fit(l1 || 'M', Math.round(150 * ts1));
+            const center = isCenter(), cx = W / 2 + textOff.x, x0 = 48 + textOff.x, bottom = H - 50 + textOff.y;
+            ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+            let b2 = null, b1 = null;
+            if (l2) {
+                ctx.font = `900 ${s2}px Montserrat`;
+                const m = ctx.measureText(l2), cap = m.actualBoundingBoxAscent;
+                const padX = Math.round(s2 * 0.2), padY = Math.round(s2 * 0.13);
+                const w = m.width + padX * 2, h = cap + padY * 2, x = center ? cx - w / 2 : x0, y = bottom - h;
+                ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+                ctx.fillStyle = IJ_RED; ctx.fillRect(x, y, w, h); ctx.restore();
+                ctx.fillStyle = '#fff'; ctx.fillText(l2, x + padX, y + padY + cap);
+                b2 = { x, y, w, h };
+            }
+            if (l1) {
+                ctx.font = `900 ${s1}px Montserrat`;
+                const m = ctx.measureText(l1), cap = m.actualBoundingBoxAscent;
+                const base = (b2 ? b2.y : bottom) - Math.round(s1 * 0.16), x = center ? cx - m.width / 2 : x0;
+                ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 6;
+                ctx.fillStyle = '#fff'; ctx.fillText(l1, x, base); ctx.restore();
+                b1 = { x, y: base - cap, w: m.width, h: cap };
+            }
+            textBox = null;
+            if (b1 || b2) {
+                const x = Math.min(b1 ? b1.x : 1e9, b2 ? b2.x : 1e9), r = Math.max(b1 ? b1.x + b1.w : 0, b2 ? b2.x + b2.w : 0);
+                const top = (b1 || b2).y, bot = b2 ? b2.y + b2.h : b1.y + b1.h;
+                textBox = { x: x - 8, y: top - 8, w: r - x + 16, h: bot - top + 16 };
+                if (drag && drag.type === 'text') { ctx.save(); ctx.setLineDash([8, 6]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(textBox.x, textBox.y, textBox.w, textBox.h); ctx.restore(); }
+            }
+            arrows.forEach(drawArrow);
+        }
+
         function drawCampaign(highlight) {
+            if (isIJ()) { drawIJ(); return; }
             // Hintergrund randlos
             ctx.fillStyle = '#1c1610'; ctx.fillRect(0, 0, W, H);
             if (scene) {
@@ -324,6 +396,7 @@
                 const m = ctx.measureText(text), cap = m.actualBoundingBoxAscent;
                 const padX = Math.round(size * 0.28), padY = Math.round(size * 0.2);
                 const w = m.width + padX * 2, h = cap + padY * 2, y = bottom - h;
+                if (isCenter()) x = W / 2 + textOff.x - w / 2;
                 ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 8;
                 ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); ctx.restore();
                 ctx.fillStyle = ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
@@ -337,8 +410,9 @@
             if (l1) b1 = highlight ? bar(l1, s1, x0, b2 ? b2.y : bottom, C.rost, C.ink) : bar(l1, s1, x0, b2 ? b2.y : bottom, b2 ? C.ink : fill2);
             textBox = null;
             if (b1 || b2) {
-                const top = (b1 || b2).y, bot = (b2 || b1).y + (b2 || b1).h, w = Math.max(b1 ? b1.w : 0, b2 ? b2.w : 0);
-                textBox = { x: x0 - 8, y: top - 8, w: w + 16, h: bot - top + 16 };
+                const top = (b1 || b2).y, bot = (b2 || b1).y + (b2 || b1).h;
+                const lx = Math.min(b1 ? b1.x : 1e9, b2 ? b2.x : 1e9), rx = Math.max(b1 ? b1.x + b1.w : 0, b2 ? b2.x + b2.w : 0);
+                textBox = { x: lx - 8, y: top - 8, w: rx - lx + 16, h: bot - top + 16 };
                 if (drag && drag.type === 'text') { ctx.save(); ctx.setLineDash([8, 6]); ctx.strokeStyle = C.gold; ctx.lineWidth = 2; ctx.strokeRect(textBox.x, textBox.y, textBox.w, textBox.h); ctx.restore(); }
             }
 
@@ -423,7 +497,7 @@
             if (!exporting && $('safe').checked) drawSafe();
             if (!exporting && $('thirds').checked) drawThirds();
             if (!exporting && arrows[sel]) outlineArrow(arrows[sel]);
-            if (!exporting && selCard && cards.includes(selCard)) drawSelection(selCard);
+            if (!exporting && !isIJ() && selCard && cards.includes(selCard)) drawSelection(selCard);
             if (drag && (guides.v || guides.h)) {
                 ctx.save(); ctx.strokeStyle = '#f0c35a'; ctx.lineWidth = 2; ctx.setLineDash([10, 8]);
                 if (guides.v) { ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke(); }
@@ -459,7 +533,7 @@
         // Drag and Drop in der Vorschau
         const toCanvas = (e) => { const r = out.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
         const inText = (p) => !!textBox && p.x >= textBox.x && p.x <= textBox.x + textBox.w && p.y >= textBox.y && p.y <= textBox.y + textBox.h;
-        const hit = (p) => { for (let i = cards.length - 1; i >= 0; i--) { const c = cards[i], l = toLocal(c, p); if (Math.abs(l.x) <= c.w / 2 && Math.abs(l.y) <= c.h / 2) return i; } return -1; };
+        const hit = (p) => { if (isIJ()) return -1; for (let i = cards.length - 1; i >= 0; i--) { const c = cards[i], l = toLocal(c, p); if (Math.abs(l.x) <= c.w / 2 && Math.abs(l.y) <= c.h / 2) return i; } return -1; };
         out.addEventListener('pointerdown', (e) => {
             const p = toCanvas(e), ai = hitArrow(p), i = hit(p);
             const hd = selCard && cards.includes(selCard) ? handleAt(selCard, p) : null;
@@ -558,9 +632,28 @@
         });
         syncArrowUI();
 
+        // Marke umschalten: Iraner Jones blendet Art, Siegel, Karten und Pfeilfarbe aus
+        const alignFor = (b) => { try { return localStorage.getItem('sdz-align-' + b); } catch { return null; } } ;
+        const applyBrand = () => {
+            const ij = isIJ();
+            const al = alignFor(ij ? 'ij' : 'sdz') || (ij ? 'center' : 'left');
+            document.querySelector(`input[name=align][value=${al}]`).checked = true;
+            ['stepArt', 'stepCards', 'color2Field', 'acolorField'].forEach((id) => { $(id).hidden = ij; });
+            $('arrowNum').textContent = ij ? 'III' : 'V';
+            if (ij) selCard = null;
+            draw();
+        };
+        try { const b = localStorage.getItem('sdz-brand'); if (b) document.querySelector(`input[name=brand][value=${b}]`).checked = true; } catch {}
+        document.querySelectorAll('input[name=brand]').forEach((r) => r.addEventListener('change', () => { try { localStorage.setItem('sdz-brand', r.value); } catch {} applyBrand(); }));
+        document.querySelectorAll('input[name=align]').forEach((r) => r.addEventListener('change', () => {
+            try { localStorage.setItem('sdz-align-' + (isIJ() ? 'ij' : 'sdz'), r.value); } catch {}
+            textOff = { x: 0, y: textOff.y }; draw();
+        }));
+        applyBrand();
+
         const fileName = (ext) => {
             const base = ($('l2').value || $('l1').value || 'thumbnail').toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
-            return `sdz-${base || 'thumbnail'}.${ext}`;
+            return `${isIJ() ? 'ij' : 'sdz'}-${base || 'thumbnail'}.${ext}`;
         };
         const download = (type, ext, q) => { exporting = true; draw(); out.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fileName(ext); a.click(); }, type, q); exporting = false; draw(); };
         $('dlPng').addEventListener('click', () => download('image/png', 'png'));
@@ -568,7 +661,7 @@
 
         // Schriften laden, dann zeichnen
         (async () => {
-            await Promise.all([document.fonts.load('900 80px Cinzel'), document.fonts.load('600 17px Cinzel'), document.fonts.load('italic 500 30px "Cormorant Garamond"')]);
+            await Promise.all([document.fonts.load('900 80px Cinzel'), document.fonts.load('900 80px Montserrat'), document.fonts.load('600 17px Cinzel'), document.fonts.load('italic 500 30px "Cormorant Garamond"')]);
             if (!logo.complete) await new Promise((r) => logo.addEventListener('load', r, { once: true }));
             draw();
         })();
