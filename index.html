@@ -25,12 +25,11 @@
                 <li><a href="#tarot">Readings</a></li>
                 <li><a href="#about">Über uns</a></li>
                 <li><a href="#podcast">Podcast</a></li>
-                <li><a href="#newsletter">Newsletter</a></li>
-                <li><a href="/steinschleifer/">Steinschleifer</a></li>
+                <li><a href="/steinschleifer/">Die Steinschleifer</a></li>
             </ul>
         </nav>
         <div class="header-cta">
-            <a href="#tarot" class="btn btn-primary btn-sm">Reading buchen</a>
+            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Community beitreten</a>
         </div>
         <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-controls="nav-menu" aria-expanded="false">
             <span></span><span></span><span></span>
@@ -60,40 +59,9 @@
                         <h2 class="oracle-result__hook" id="oracle-card-hook">Dein Werkzeugkasten ist voll, aber deine Kraft verstreut sich.</h2>
                         <p class="oracle-result__text" id="oracle-card-text">Du trägst enorme Schöpferkraft in dir. Doch oft verpufft die Energie in tausend Ideen, bevor der erste echte Stein gesetzt ist. Dein Geist weiß alles – jetzt braucht es Erdung und Meisterschaft.</p>
                         <p class="oracle-result__question" id="oracle-card-impuls">An welchem einen Projekt musst du jetzt aufhören nachzudenken und anfangen zu schleifen?</p>
-                        <div class="oracle-result__actions">
-                            <button type="button" class="btn btn-primary" id="oracle-next-btn">Deutung &amp; Übung erhalten &rarr;</button>
-                        </div>
-                    </div>
-
-                    <!-- Schritt 3: Fokussiertes E-Mail-Formular -->
-                    <div class="oracle-optin" id="oracle-optin" hidden>
-                        <p class="oracle-result__eyebrow" id="oracle-optin-eyebrow">Deine Karte · Der Magier</p>
-                        <h2 class="oracle-optin__title">Wohin dürfen wir deine Deutung schicken?</h2>
-                        <p class="oracle-cta__lead">
-                            Du bekommst die <strong>Deutung + 1 konkrete Übung für deine Woche</strong> kostenlos per Mail – und stehst auf der Warteliste für <a href="/steinschleifer/">Die Steinschleifer</a>, unsere Community für gelebte Mystik.
-                        </p>
-
-                        <form class="nl-form hero__form oracle-form" id="oracle-form" action="/newsletter.php" method="post" novalidate>
-                            <input type="hidden" name="list" value="steinschleifer">
-                            <input type="hidden" name="card" id="oracle-card-input" value="">
-                            <div class="nl-form__row">
-                                <label class="sr-only" for="oracle-email">Deine E-Mail-Adresse</label>
-                                <input class="nl-form__input" id="oracle-email" type="email" name="email" placeholder="deine@email.de" autocomplete="email" required maxlength="255">
-                                <button class="btn btn-primary nl-form__btn" type="submit">Jetzt senden</button>
-                            </div>
-                            <input class="nl-form__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                            <label class="nl-form__consent">
-                                <input type="checkbox" name="consent" value="1" required>
-                                <span>Ich möchte meine Kartendeutung sowie Infos zum Start der Steinschleifer per Mail erhalten (kostenlos &amp; jederzeit abmeldbar). <a href="/datenschutz.html">Datenschutz</a></span>
-                            </label>
-                            <p class="nl-form__msg" role="status" aria-live="polite"></p>
-                        </form>
-
-                        <div class="oracle-cta__footer">
-                            <p class="hero__offer">Start am 21. Dezember · 48h früher dabei · <strong>33 € statt 55 €</strong>/Monat, für immer (erste 10 Mitglieder)</p>
-                            <button type="button" class="oracle-reset-btn" id="oracle-back-btn">
-                                <span aria-hidden="true">&larr;</span> Zurück zur Deutung
-                            </button>
+                        <div class="oracle-result__actions" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+                            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary">Den Steinschleifern beitreten &rarr;</a>
+                            <a href="/steinschleifer/" class="btn">Mehr erfahren</a>
                         </div>
                     </div>
                 </div>
@@ -468,29 +436,19 @@
             </div>
         </section>
 
-        <!-- VII · NEWSLETTER -->
-        <section id="newsletter" class="section">
+        <!-- VII · COMMUNITY (DIE STEINSCHLEIFER) -->
+        <section id="community" class="section">
             <div class="container">
                 <div class="newsletter reveal">
                     <div class="newsletter__frame">
                         <span class="section-head__numeral">VII</span>
                         <div class="ornament" style="margin-top: 16px;"><i></i><b></b><i></i></div>
-                        <h2 class="section-title">Post von Sand der Zeit</h2>
-                        <p style="margin-top: 16px;">Wir schreiben dir nur, wenn wir wirklich etwas zu sagen haben.</p>
-                        <p class="nl-teaser" style="margin-top: 12px;"><strong>Die Steinschleifer: unsere Community für gelebte Mystik.</strong> Start am 21. Dezember. Die ersten 10 Mitglieder bekommen das Gründungsangebot: 33 € statt 55 € im Monat, für immer. Auf der Warteliste bist du 48 Stunden vor allen anderen dabei. <a href="/steinschleifer/">Mehr erfahren</a></p>
-                        <form class="nl-form" action="/newsletter.php" method="post" novalidate>
-                            <div class="nl-form__row">
-                                <label class="sr-only" for="nl-email">Deine E-Mail-Adresse</label>
-                                <input class="nl-form__input" id="nl-email" type="email" name="email" placeholder="deine@email.de" autocomplete="email" required maxlength="255">
-                                <button class="btn btn-primary nl-form__btn" type="submit">Anmelden</button>
-                            </div>
-                            <input class="nl-form__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                            <label class="nl-form__consent">
-                                <input type="checkbox" name="consent" value="1" required>
-                                <span>Ich möchte den Newsletter erhalten und kann mich jederzeit wieder abmelden. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</span>
-                            </label>
-                            <p class="nl-form__msg" role="status" aria-live="polite"></p>
-                        </form>
+                        <h2 class="section-title">Die Steinschleifer</h2>
+                        <p style="margin-top: 16px;">Unsere Community für angewandte Mystik: Tritt unserem inneren Kreis bei und werde Teil unserer Show. Stelle deine Fragen und erhalte Zugriff auf exklusiven Bonus-Content.</p>
+                        <div class="listen" style="margin-top: 28px;">
+                            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary">Jetzt auf Patreon beitreten</a>
+                            <a href="/steinschleifer/" class="btn">Alle 3 Stufen ansehen</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -504,6 +462,7 @@
                 <span>Sand der Zeit</span>
             </div>
             <div class="footer-social">
+                <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener">Patreon</a>
                 <a href="https://www.youtube.com/playlist?list=PLFU_TdKb4AUg" target="_blank" rel="noopener">YouTube</a>
                 <a href="https://open.spotify.com/show/0ONOgXZlhuov6bskAmP6Zt" target="_blank" rel="noopener">Spotify</a>
                 <a href="https://www.instagram.com/sand.der.zeit/" target="_blank" rel="noopener">Instagram</a>
