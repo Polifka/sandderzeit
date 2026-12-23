@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sand der Zeit · Tarot &amp; Mystik</title>
+    <title>Sand der Zeit · Die Steinschleifer – Podcast &amp; Community für angewandte Mystik</title>
     <meta name="description"
-        content="Sand der Zeit: Tiefgründige Gespräche über Tarot, Alchemie und Mystik. Tarot-Readings zum Reflektieren mit Filip Strüven und Jan Polifka.">
+        content="Sand der Zeit & Die Steinschleifer: Unsere Community für angewandte Mystik auf Patreon mit Filip Strüven & Iraner Jones. Bonuspodcast, monatlicher Live-Abend, Gruppenlegungen & 1:1 Tarot-Readings.">
     <meta name="theme-color" content="#120e09">
     <link rel="icon" href="images/web/favicon.png" type="image/png">
     <link rel="preload" href="fonts/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,14 +22,15 @@
         </a>
         <nav id="nav-menu" aria-label="Hauptmenü">
             <ul>
-                <li><a href="#tarot">Readings</a></li>
-                <li><a href="#about">Über uns</a></li>
+                <li><a href="#community">Die Steinschleifer</a></li>
                 <li><a href="#podcast">Podcast</a></li>
-                <li><a href="/steinschleifer/">Die Steinschleifer</a></li>
+                <li><a href="#about">Über uns</a></li>
+                <li><a href="#tarot">Readings</a></li>
+                <li><a href="#fragen">Fragen</a></li>
             </ul>
         </nav>
         <div class="header-cta">
-            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Community beitreten</a>
+            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Jetzt beitreten</a>
         </div>
         <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-controls="nav-menu" aria-expanded="false">
             <span></span><span></span><span></span>
@@ -37,188 +38,29 @@
     </header>
 
     <main>
-        <!-- 0 · HERO / ORAKEL-FUNNEL -->
-        <section class="hero hero--oracle" id="orakel">
-            <div class="container hero__container">
-                <!-- Text / Status Spalte -->
-                <div class="hero__text" id="oracle-text-col">
-                    <div class="oracle-intro is-visible" id="oracle-intro">
-                        <p class="hero__eyebrow">Sand der Zeit · Tarot &amp; Alchemie</p>
-                        <h1 class="hero__title">Schleif deinen <em>Stein.</em></h1>
-                        <p class="hero__lead">Fühlst du dich festgefahren? Die Karten sagen dir nicht, was passiert. Sie zeigen dir, was du schon ahnst.</p>
-                        <p class="oracle-cue">
-                            <span class="oracle-cue__line" aria-hidden="true"></span>
-                            <span class="oracle-cue__star" aria-hidden="true">✦</span>
-                            <span>Zieh deine Karte des Tages</span>
-                        </p>
+        <!-- 0 · HERO -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero__text">
+                    <p class="hero__eyebrow">Sand der Zeit · Die Steinschleifer</p>
+                    <h1 class="hero__title">Schleif deinen <em>Stein.</em></h1>
+                    <p class="hero__lead">Unsere Community für angewandte Mystik: Tritt unserem inneren Kreis bei, werde Teil unserer Show und erhalte Zugang zu exklusivem Bonus-Content mit Filip Strüven &amp; Iraner Jones.</p>
+                    <div class="hero__ctas">
+                        <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary">Jetzt auf Patreon beitreten</a>
+                        <a href="#community" class="btn">Die 3 Stufen ansehen</a>
                     </div>
-
-                    <!-- Schritt 2: Kurzdeutung (ohne Formular, die Karte wirkt) -->
-                    <div class="oracle-result" id="oracle-result" hidden>
-                        <p class="oracle-result__eyebrow" id="oracle-card-meta">I · DER MAGIER · SCHÖPFERKRAFT &amp; UMSETZUNG</p>
-                        <h2 class="oracle-result__hook" id="oracle-card-hook">Dein Werkzeugkasten ist voll, aber deine Kraft verstreut sich.</h2>
-                        <p class="oracle-result__text" id="oracle-card-text">Du trägst enorme Schöpferkraft in dir. Doch oft verpufft die Energie in tausend Ideen, bevor der erste echte Stein gesetzt ist. Dein Geist weiß alles – jetzt braucht es Erdung und Meisterschaft.</p>
-                        <p class="oracle-result__question" id="oracle-card-impuls">An welchem einen Projekt musst du jetzt aufhören nachzudenken und anfangen zu schleifen?</p>
-                        <div class="oracle-result__actions" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-                            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary">Den Steinschleifern beitreten &rarr;</a>
-                            <a href="/steinschleifer/" class="btn">Mehr erfahren</a>
-                        </div>
-                    </div>
+                    <p class="hero__offer">Ein Abend im Monat live (90 Min.) · ab <strong>7 € / Monat</strong> · monatlich kündbar</p>
                 </div>
-
-                <!-- 7 Interaktive Orakel-Karten (Fächer mit 3D Flip) -->
-                <div class="oracle-stage" id="oracle-stage">
-                    <div class="oracle-aura" aria-hidden="true"></div>
-                    <p class="oracle-mobile-hint">✦ Tippe auf eine Karte ✦</p>
-                    <div class="oracle-deck" id="oracle-deck" aria-label="7 verdeckte Tarotkarten">
-                        <div class="flip-card" data-slot="0" data-card="der-magier" role="button" tabindex="0" aria-label="Karte 1 ziehen">
-                            <div class="flip-card__lift">
-                                <div class="flip-card__inner">
-                                    <div class="flip-card__face flip-card__back">
-                                        <div class="card card--deck">
-                                            <div class="card__frame">
-                                                <span class="card__numeral">✦</span>
-                                                <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600" loading="eager"></div>
-                                                <span class="card__name">Sand der Zeit</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flip-card__face flip-card__front">
-                                        <div class="card card--scan card--revealed">
-                                            <img src="images/web/der-magier.webp" alt="Der Magier" width="418" height="720" loading="eager">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card" data-slot="1" data-card="acht-der-muenzen" role="button" tabindex="0" aria-label="Karte 2 ziehen">
-                            <div class="flip-card__lift">
-                                <div class="flip-card__inner">
-                                    <div class="flip-card__face flip-card__back">
-                                        <div class="card card--deck">
-                                            <div class="card__frame">
-                                                <span class="card__numeral">✦</span>
-                                                <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600" loading="eager"></div>
-                                                <span class="card__name">Sand der Zeit</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flip-card__face flip-card__front">
-                                        <div class="card card--scan card--revealed">
-                                            <img src="images/web/acht-der-muenzen.webp" alt="Acht der Münzen" width="418" height="720" loading="eager">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card" data-slot="2" data-card="der-turm" role="button" tabindex="0" aria-label="Karte 3 ziehen">
-                            <div class="flip-card__lift">
-                                <div class="flip-card__inner">
-                                    <div class="flip-card__face flip-card__back">
-                                        <div class="card card--deck">
-                                            <div class="card__frame">
-                                                <span class="card__numeral">✦</span>
-                                                <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600" loading="eager"></div>
-                                                <span class="card__name">Sand der Zeit</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flip-card__face flip-card__front">
-                                        <div class="card card--scan card--revealed">
-                                            <img src="images/web/der-turm.webp" alt="Der Turm" width="418" height="720" loading="eager">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card" data-slot="3" data-card="as-der-schwerter" role="button" tabindex="0" aria-label="Karte 4 ziehen">
-                            <div class="flip-card__lift">
-                                <div class="flip-card__inner">
-                                    <div class="flip-card__face flip-card__back">
-                                        <div class="card card--deck">
-                                            <div class="card__frame">
-                                                <span class="card__numeral">✦</span>
-                                                <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600" loading="eager"></div>
-                                                <span class="card__name">Sand der Zeit</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flip-card__face flip-card__front">
-                                        <div class="card card--scan card--revealed">
-                                            <img src="images/web/as-der-schwerter.webp" alt="As der Schwerter" width="418" height="720" loading="eager">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card" data-slot="4" data-card="die-liebenden" role="button" tabindex="0" aria-label="Karte 5 ziehen">
-                            <div class="flip-card__lift">
-                                <div class="flip-card__inner">
-                                    <div class="flip-card__face flip-card__back">
-                                        <div class="card card--deck">
-                                            <div class="card__frame">
-                                                <span class="card__numeral">✦</span>
-                                                <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600" loading="eager"></div>
-                                                <span class="card__name">Sand der Zeit</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flip-card__face flip-card__front">
-                                        <div class="card card--scan card--revealed">
-                                            <img src="images/web/die-liebenden.webp" alt="Die Liebenden" width="418" height="720" loading="eager">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card" data-slot="5" data-card="drei-der-staebe" role="button" tabindex="0" aria-label="Karte 6 ziehen">
-                            <div class="flip-card__lift">
-                                <div class="flip-card__inner">
-                                    <div class="flip-card__face flip-card__back">
-                                        <div class="card card--deck">
-                                            <div class="card__frame">
-                                                <span class="card__numeral">✦</span>
-                                                <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600" loading="eager"></div>
-                                                <span class="card__name">Sand der Zeit</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flip-card__face flip-card__front">
-                                        <div class="card card--scan card--revealed">
-                                            <img src="images/web/drei-der-staebe.webp" alt="Drei der Stäbe" width="418" height="720" loading="eager">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card" data-slot="6" data-card="die-welt" role="button" tabindex="0" aria-label="Karte 7 ziehen">
-                            <div class="flip-card__lift">
-                                <div class="flip-card__inner">
-                                    <div class="flip-card__face flip-card__back">
-                                        <div class="card card--deck">
-                                            <div class="card__frame">
-                                                <span class="card__numeral">✦</span>
-                                                <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600" loading="eager"></div>
-                                                <span class="card__name">Sand der Zeit</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flip-card__face flip-card__front">
-                                        <div class="card card--scan card--revealed">
-                                            <img src="images/web/die-welt.webp" alt="Die Welt" width="418" height="720" loading="eager">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <div class="hero__spread" aria-hidden="true">
+                    <div class="card card--scan"><img src="images/web/acht-der-muenzen.webp" alt="" width="418" height="720"></div>
+                    <div class="card card--glow">
+                        <div class="card__frame">
+                            <span class="card__numeral">0</span>
+                            <div class="card__art"><img src="images/web/logo-card.webp" alt="" width="350" height="600"></div>
+                            <span class="card__name">Die Steinschleifer</span>
                         </div>
                     </div>
-                    <p class="oracle-stage__hint" aria-hidden="true">Deine Karte für heute</p>
+                    <div class="card card--scan"><img src="images/web/der-magier.webp" alt="" width="418" height="720"></div>
                 </div>
             </div>
             <svg class="hero__dunes" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
@@ -229,14 +71,145 @@
             </svg>
         </section>
 
-        <!-- I · READINGS -->
-        <section id="tarot" class="section section--raised">
+        <!-- LEISTE -->
+        <section class="pillars" aria-label="Kurz gesagt">
+            <div class="container">
+                <ul class="pillars__list">
+                    <li>60 Min. Bonuspodcast &amp; 30 Min. Gruppenlegung jeden Monat</li>
+                    <li>Tarot, Alchemie, Astrologie &amp; angewandte Mystik ohne Gelaber</li>
+                    <li>Geschützter innerer Kreis auf Patreon – jederzeit monatlich kündbar</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- I · DIE STEINSCHLEIFER (3 STUFEN) -->
+        <section id="community" class="section section--raised">
             <div class="container">
                 <header class="section-head reveal">
                     <span class="section-head__numeral">I</span>
                     <div class="ornament"><i></i><b></b><i></i></div>
-                    <h2 class="section-head__title">Wähle deine Karte</h2>
-                    <p class="section-head__lead">Drei Wege, mit den Karten auf dich zu schauen. Jedes Reading wird aufgezeichnet und kommt mit einem Foto deiner Legung zu dir.</p>
+                    <h2 class="section-head__title">Die Steinschleifer</h2>
+                    <p class="section-head__lead">Ein Abend im Monat, 90 Minuten live (60 Min. Bonuspodcast + 30 Min. Gruppenlegung &amp; deine Fragen) – wähle deine Stufe auf Patreon.</p>
+                </header>
+
+                <div class="offers reveal">
+                    <article class="offer tilt-card">
+                        <div class="offer__frame">
+                            <span class="offer__numeral">I</span>
+                            <div class="ornament"><i></i><b></b><i></i></div>
+                            <h3 class="offer__title">Lehrling</h3>
+                            <span class="offer__meta">Unbegrenzt viele Plätze</span>
+                            <p class="offer__price">7<small>€ / Monat</small></p>
+                            <p class="offer__text">Dein Einstieg in unseren Kreis: Monatliche Bonusfolge (60 Min.) als Aufzeichnung und neue Podcast-Folgen immer vor allen anderen.</p>
+                            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-block">Als Lehrling beitreten</a>
+                        </div>
+                    </article>
+
+                    <article class="offer offer--featured tilt-card">
+                        <span class="seal">Empfohlen</span>
+                        <div class="offer__frame">
+                            <span class="offer__numeral">II</span>
+                            <div class="ornament"><i></i><b></b><i></i></div>
+                            <h3 class="offer__title">Geselle</h3>
+                            <span class="offer__meta">Unbegrenzt viele Plätze</span>
+                            <p class="offer__price">33<small>€ / Monat</small></p>
+                            <p class="offer__text">Alles aus Lehrling – plus live dabei beim monatlichen 90-Min.-Abend mit deinen Fragen, alle Aufzeichnungen und Rabatt auf persönliche Readings.</p>
+                            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary btn-block">Als Geselle beitreten</a>
+                        </div>
+                    </article>
+
+                    <article class="offer tilt-card">
+                        <span class="seal">Nur 10 Plätze</span>
+                        <div class="offer__frame">
+                            <span class="offer__numeral">III</span>
+                            <div class="ornament"><i></i><b></b><i></i></div>
+                            <h3 class="offer__title">Meister</h3>
+                            <span class="offer__meta">Nur 10 Plätze · mit uns sind wir 12</span>
+                            <p class="offer__price">77<small>€ / Monat</small></p>
+                            <p class="offer__text">Unser engster Kreis: Alles aus Lehrling &amp; Geselle – plus einmal pro Quartal dein persönliches 30-Minuten-Reading mit Filip.</p>
+                            <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-block">Als Meister beitreten</a>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="offers-note reveal">Du willst noch mehr über die Idee hinter den Steinschleifern erfahren? <a href="/steinschleifer/">Zur ausführlichen Community-Seite &rarr;</a></p>
+            </div>
+        </section>
+
+        <!-- II · PODCAST -->
+        <section id="podcast" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-head__numeral">II</span>
+                    <div class="ornament"><i></i><b></b><i></i></div>
+                    <h2 class="section-head__title">Der Podcast</h2>
+                    <p class="section-head__lead">Tiefgründige Gespräche über Tarot, Alchemie und alles, was unter der Oberfläche liegt.</p>
+                </header>
+                <div class="episodes">
+<!--EPISODES-->
+                </div>
+                <div class="listen reveal">
+                    <a href="https://www.youtube.com/playlist?list=PLFU_TdKb4AUg" target="_blank" rel="noopener" class="btn btn-primary">Alle Folgen auf YouTube</a>
+                    <a href="https://open.spotify.com/show/0ONOgXZlhuov6bskAmP6Zt" target="_blank" rel="noopener" class="btn">Auf Spotify hören</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- III · ÜBER UNS -->
+        <section id="about" class="section section--raised">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-head__numeral">III</span>
+                    <div class="ornament"><i></i><b></b><i></i></div>
+                    <h2 class="section-head__title">Wer dahinter steckt</h2>
+                </header>
+                <div class="readers">
+                    <article class="reader reveal">
+                        <div class="card">
+                            <div class="card__frame">
+                                <span class="card__numeral">I</span>
+                                <div class="card__art"><img src="images/web/filip.webp" alt="Filip Strüven" width="447" height="447"></div>
+                                <span class="card__name">Filip Strüven</span>
+                            </div>
+                        </div>
+                        <div class="reader__text">
+                            <p>Filip hat sich ausführlich mit den alten Symbolsprachen beschäftigt: mit antiker Geschichte, Mythologie, Alchemie, esoterischen Überlieferungen und der Tiefenpsychologie C. G. Jungs. Für ihn ist Tarot keine Wahrsagerei, sondern ein Spiegel und eine Karte. Was in einer Sitzung entsteht, kommt nicht von außen. Es ist bereits in dir.</p>
+                            <p>Als <strong>DaStarchild</strong> teilt er diese Arbeit öffentlich und hat damit ein weltweites Publikum erreicht, mit Videos, die tief in jene Fragen eintauchen, die die Menschheit seit Jahrtausenden begleiten.</p>
+                            <div class="stats">
+                                <div><div class="stat__number">35M+</div><div class="stat__label">Menschen erreicht</div></div>
+                                <div><div class="stat__number">350K+</div><div class="stat__label">Follower</div></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="reader reveal">
+                        <div class="card">
+                            <div class="card__frame">
+                                <span class="card__numeral">II</span>
+                                <div class="card__art"><img src="images/web/jan.webp" alt="Iraner Jones" width="698" height="930"></div>
+                                <span class="card__name">Iraner Jones</span>
+                            </div>
+                        </div>
+                        <div class="reader__text">
+                            <p>Iraner Jones verbindet tiefe Persönlichkeitsentwicklung mit gelebter Spiritualität. Geprägt durch sein eigenes, einschneidendes Spiritual Awakening in Kambodscha im Jahr 2020, steht er heute für einen erfrischend pragmatischen Zugang zur Mystik: radikal ehrlich und völlig ohne Dogmen.</p>
+                            <p>Um die Geheimnisse des Okkultismus, mystischer Traditionen und alter Zivilisationen nicht nur theoretisch zu studieren, ist er um die Welt gereist: Teotihuacán, die Pyramiden von Gizeh, Angkor Wat, Chichén Itzá. Diese Erfahrungen fließen in seinen Podcast <strong>„Iraner Jones untersucht“</strong> und in <strong>Sand der Zeit</strong> ein.</p>
+                            <div class="stats">
+                                <div><div class="stat__number">10M+</div><div class="stat__label">Menschen erreicht</div></div>
+                                <div><div class="stat__number">12K+</div><div class="stat__label">Follower</div></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- IV · 1:1 TAROT-READINGS -->
+        <section id="tarot" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-head__numeral">IV</span>
+                    <div class="ornament"><i></i><b></b><i></i></div>
+                    <h2 class="section-head__title">Persönliche 1:1 Readings</h2>
+                    <p class="section-head__lead">Drei Wege, mit den Karten ganz persönlich auf deine Situation zu schauen. Jedes Reading wird aufgezeichnet und kommt mit einem Foto deiner Legung zu dir.</p>
                 </header>
 
                 <div class="offers">
@@ -268,115 +241,20 @@
                             <span class="offer__numeral">III</span>
                             <div class="ornament"><i></i><b></b><i></i></div>
                             <h3 class="offer__title">Das Große Arkanum</h3>
-                            <span class="offer__meta">Eigene Folge · Filip &amp; Jan</span>
+                            <span class="offer__meta">Eigene Folge · Filip &amp; Iraner Jones</span>
                             <p class="offer__price">600<small>€</small></p>
                             <p class="offer__text">Deine persönliche Folge wie in der Show: zwei Perspektiven, eine Legung, ganz für dich.</p>
                             <a href="https://cal.com/da.starchild/sandderzeit" target="_blank" rel="noopener" class="btn btn-block">Jetzt buchen</a>
                         </div>
                     </article>
                 </div>
-                <p class="offers-note reveal">Alle Sitzungen sind vertraulich. Deine Aufzeichnung ist jederzeit für dich abrufbar.</p>
-                <p class="offers-disclaimer">Ein Reading dient der Selbstreflexion und ersetzt keine ärztliche, psychologische oder rechtliche Beratung.</p>
-            </div>
-        </section>
-
-        <!-- II · MAJESTÄT -->
-        <section class="section">
-            <div class="container max-w-800 text-center">
-                <header class="section-head reveal">
-                    <span class="section-head__numeral">II</span>
-                    <div class="ornament"><i></i><b></b><i></i></div>
-                    <h2 class="section-head__title">Zu Euren Diensten, Majestät</h2>
-                </header>
-                <div class="reveal">
-                    <p class="quote">„Könige und Königinnen hatten schon immer einen Magier, der sie in ihren Entscheidungen begleitete.“</p>
-                    <div class="text-block">
-                        <p>Von den alten Königen Sumers und Babylons bis zu US-Präsident Ronald Reagan: Einen Magier am Hof zu haben, der bei Entscheidungen unterstützt, den Überblick über den Moment schafft und zur inneren Stärke führt, war das Rezept all dieser Führenden.</p>
-                        <p>Mit unseren Tarot-Readings schaffen wir einen Raum, in dem du erspüren kannst, was in deinem Leben unter der Oberfläche wirklich vor sich geht. Du bist nie verloren, denn alles Wissen liegt bereits in dir.</p>
-                    </div>
-                    <ul class="list-stars">
-                        <li>Erkenne blinde Flecken in Beziehungen und Mustern</li>
-                        <li>Finde Orientierung bei großen Lebensentscheidungen</li>
-                        <li>Verbinde dich wieder mit deiner eigenen Intuition</li>
-                    </ul>
-                    <div class="text-block">
-                        <p>Was hier hilft, ist kein Ratschlag, sondern eine Begleitung, die tiefer taucht als dein waches Bewusstsein. Eine Karte, mit der du dein Leben navigierst.</p>
-                    </div>
-                    <a href="#tarot" class="btn btn-primary">Reading wählen</a>
-                    <p class="sub-text">Wirf einen Blick in dich selbst, mit dem Magier, dem bereits 350.000 Menschen folgen.</p>
-                </div>
-            </div>
-        </section>
-
-        <div class="ornament ornament--wide" aria-hidden="true"><i></i><b></b><i></i></div>
-
-        <!-- III · WARUM -->
-        <section class="section">
-            <div class="container max-w-800">
-                <header class="section-head reveal">
-                    <span class="section-head__numeral">III</span>
-                    <div class="ornament"><i></i><b></b><i></i></div>
-                    <h2 class="section-head__title">Warum das Tarot wirkt</h2>
-                </header>
-                <div class="text-block reveal">
-                    <p>Der Ursprung des Tarots ist ziemlich geheimnisvoll. Manche behaupten, es stamme aus dem alten Ägypten. Andere sind der Ansicht, es sei erstmals als Kartenspiel im Frankreich und Italien der Renaissance aufgetaucht.</p>
-                    <p>Und wir mögen diese Ambiguität, denn sie beschreibt das Tarot sehr gut. Es gibt zweifellos eine mystische Seite an diesem Werkzeug. Immer wieder staunen wir über die Genauigkeit der Karten. Unsere Sicht kommt dem nahe, was C. G. Jung diesem Phänomen zuschrieb: Synchronizität.</p>
-                    <blockquote class="jung-quote">
-                        „Das Tarot ist an sich ein Versuch, die Bestandteile des Flusses des Unbewussten darzustellen, und eignet sich daher für eine intuitive Methode, die den Fluss des Lebens verstehen, womöglich sogar zukünftige Ereignisse vorhersagen will, in jedem Fall aber die Bedingungen des gegenwärtigen Moments lesbar macht.“
-                        <cite>C. G. Jung</cite>
-                    </blockquote>
-                    <p>Es scheint, als kollidierten das kollektive Unbewusste und unser eigenes im Mischen und Legen der Karten. Es entsteht eine Empfindung, die sich bedeutsam anfühlt und auf wertvolle Weise für den Menschen gedeutet werden kann, der ein Reading empfängt.</p>
-                    <p>Das Intellektuelle beiseite: Willst du ein Reading selbst erleben?</p>
-                </div>
-                <div class="text-center reveal"><a href="#tarot" class="btn btn-primary">Reading wählen</a></div>
-            </div>
-        </section>
-
-        <!-- IV · DIE LESER -->
-        <section id="about" class="section section--raised">
-            <div class="container">
-                <header class="section-head reveal">
-                    <span class="section-head__numeral">IV</span>
-                    <div class="ornament"><i></i><b></b><i></i></div>
-                    <h2 class="section-head__title">Wer die Karten legt</h2>
-                </header>
-                <div class="readers">
-                    <article class="reader reveal">
-                        <div class="card">
-                            <div class="card__frame">
-                                <span class="card__numeral">I</span>
-                                <div class="card__art"><img src="images/web/filip.webp" alt="Filip Strüven" width="447" height="447"></div>
-                                <span class="card__name">Filip Strüven</span>
-                            </div>
-                        </div>
-                        <div class="reader__text">
-                            <p>Filip hat sich ausführlich mit den alten Symbolsprachen beschäftigt: mit antiker Geschichte, Mythologie, Alchemie, esoterischen Überlieferungen und der Tiefenpsychologie C. G. Jungs. Für ihn ist Tarot keine Wahrsagerei, sondern ein Spiegel und eine Karte. Was in einer Sitzung entsteht, kommt nicht von außen. Es ist bereits in dir.</p>
-                            <p>Als <strong>DaStarchild</strong> teilt er diese Arbeit öffentlich und hat damit ein weltweites Publikum erreicht, mit Videos, die tief in jene Fragen eintauchen, die die Menschheit seit Jahrtausenden begleiten.</p>
-                            <div class="stats">
-                                <div><div class="stat__number">35M+</div><div class="stat__label">Menschen erreicht</div></div>
-                                <div><div class="stat__number">350K+</div><div class="stat__label">Follower</div></div>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="reader reveal">
-                        <div class="card">
-                            <div class="card__frame">
-                                <span class="card__numeral">II</span>
-                                <div class="card__art"><img src="images/web/jan.webp" alt="Jan Polifka" width="698" height="930"></div>
-                                <span class="card__name">Jan Polifka</span>
-                            </div>
-                        </div>
-                        <div class="reader__text">
-                            <p>Jan verbindet tiefe Persönlichkeitsentwicklung mit gelebter Spiritualität. Geprägt durch sein eigenes, einschneidendes Spiritual Awakening in Kambodscha im Jahr 2020, steht er heute für einen erfrischend pragmatischen Zugang zur Mystik: radikal ehrlich und völlig ohne Dogmen.</p>
-                            <p>Um die Geheimnisse des Okkultismus, mystischer Traditionen und alter Zivilisationen nicht nur theoretisch zu studieren, ist Jan um die Welt gereist: Teotihuacán, die Pyramiden von Gizeh, Angkor Wat, Chichén Itzá. Diese Erfahrungen fließen in seinen Podcast <strong>„Iraner Jones untersucht“</strong> ein. Genau diesen Forschergeist bringt er in die Welt des Tarots: Er decodiert alte Symbolik so, dass sie für dich greifbar wird.</p>
-                        </div>
-                    </article>
-                </div>
+                <p class="offers-note reveal">Tipp: Als <strong>Geselle</strong> bekommst du Rabatt auf persönliche Readings – als <strong>Meister</strong> ist 1 Reading pro Quartal (30 Min.) mit Filip bereits inklusive. <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener">Zu Patreon &rarr;</a></p>
+                <p class="offers-disclaimer">Alle Sitzungen sind vertraulich. Ein Reading dient der Selbstreflexion und ersetzt keine ärztliche, psychologische oder rechtliche Beratung.</p>
             </div>
         </section>
 
         <!-- V · FRAGEN -->
-        <section class="section">
+        <section id="fragen" class="section section--raised">
             <div class="container max-w-800">
                 <header class="section-head reveal">
                     <span class="section-head__numeral">V</span>
@@ -385,69 +263,45 @@
                 </header>
                 <div class="faq reveal">
                     <details>
-                        <summary>Funktioniert Tarot auch online?</summary>
-                        <div class="faq__answer">Ja, absolut. Die Energie und Intention übertragen sich unabhängig von der räumlichen Distanz.</div>
+                        <summary>Wo findet die Community „Die Steinschleifer“ statt?</summary>
+                        <div class="faq__answer">Auf Patreon – im Browser oder bequem in der Patreon-App auf deinem Handy. Du kannst jederzeit monatlich kündigen oder deine Stufe wechseln.</div>
                     </details>
                     <details>
-                        <summary>Ich bin skeptisch. Ist das trotzdem etwas für mich?</summary>
-                        <div class="faq__answer">Skepsis ist willkommen! Tarot ist kein Glaube, sondern ein Werkzeug der Selbstreflexion. Probier es einfach als psychologischen Spiegel aus.</div>
+                        <summary>Muss ich mich mit Tarot auskennen?</summary>
+                        <div class="faq__answer">Nein. Du kannst komplett bei null anfangen. Skepsis ist willkommen – Tarot ist kein Glaube, sondern ein Werkzeug zur Selbstreflexion.</div>
                     </details>
                     <details>
-                        <summary>Was passiert in einer Sitzung genau?</summary>
-                        <div class="faq__answer">Wir besprechen dein Thema, ziehen die Karten und übersetzen die archetypischen Symbole auf deine Lebenssituation.</div>
+                        <summary>Wann ist der monatliche Live-Abend?</summary>
+                        <div class="faq__answer">Einmal im Monat für 90 Minuten (60 Min. Bonuspodcast + 30 Min. Gruppenlegung &amp; deine Fragen). Wenn du mal nicht live dabei sein kannst, schaust du einfach die Aufzeichnung.</div>
                     </details>
                     <details>
-                        <summary>Sagt ihr mir die Zukunft voraus?</summary>
-                        <div class="faq__answer">Nein. Wir nutzen die Karten, um gemeinsam auf deine Situation zu schauen: Was wirkt gerade, was übersiehst du, was willst du eigentlich? Die Entscheidung bleibt bei dir.</div>
+                        <summary>Sagt ihr in den Readings die Zukunft voraus?</summary>
+                        <div class="faq__answer">Nein. Wir nutzen die Karten nach dem Prinzip der Synchronizität (C. G. Jung), um gemeinsam auf deine Situation zu schauen: Was wirkt gerade, was übersiehst du, was willst du eigentlich? Die Entscheidung bleibt bei dir.</div>
                     </details>
                     <details>
-                        <summary>Wie läuft die Aufzeichnung ab und wer hat Zugriff darauf?</summary>
-                        <div class="faq__answer">Die Sitzung wird über Video-Call aufgezeichnet. Nur du erhältst den privaten Link dazu, absolute Vertraulichkeit ist garantiert. Dazu bekommst du ein Foto deiner Legung.</div>
+                        <summary>Funktioniert ein 1:1 Reading auch online?</summary>
+                        <div class="faq__answer">Ja, absolut. Die Sitzung findet per Video-Call statt, wird vertraulich aufgezeichnet und du erhältst den privaten Link sowie ein Foto deiner Legung.</div>
                     </details>
-                    <details>
-                        <summary>Wie bereite ich mich auf meine Sitzung vor?</summary>
-                        <div class="faq__answer">Komm mit offenem Herzen und einem ruhigen Geist. Überlege dir, welche Fragen oder Lebensbereiche du beleuchten möchtest.</div>
-                    </details>
-                    <details>
-                        <summary>Was unterscheidet eure Readings von anderen?</summary>
-                        <div class="faq__answer">Wir verbinden klassisches Tarot mit tiefenpsychologischen Ansätzen nach C. G. Jung und mythologischem Wissen, anstatt Zukunftsvorhersagen zu machen.</div>
-                    </details>
-                </div>
-                <div class="text-center reveal" style="margin-top: 48px;"><a href="#tarot" class="btn btn-primary">Reading wählen</a></div>
-            </div>
-        </section>
-
-        <!-- VI · PODCAST -->
-        <section id="podcast" class="section section--raised">
-            <div class="container">
-                <header class="section-head reveal">
-                    <span class="section-head__numeral">VI</span>
-                    <div class="ornament"><i></i><b></b><i></i></div>
-                    <h2 class="section-head__title">Der Podcast</h2>
-                    <p class="section-head__lead">Tiefgründige Gespräche über Tarot, Alchemie und alles, was unter der Oberfläche liegt.</p>
-                </header>
-                <div class="episodes">
-<!--EPISODES-->
-                </div>
-                <div class="listen reveal">
-                    <a href="https://www.youtube.com/playlist?list=PLFU_TdKb4AUg" target="_blank" rel="noopener" class="btn btn-primary">Alle Folgen auf YouTube</a>
-                    <a href="https://open.spotify.com/show/0ONOgXZlhuov6bskAmP6Zt" target="_blank" rel="noopener" class="btn">Auf Spotify hören</a>
                 </div>
             </div>
         </section>
 
-        <!-- VII · COMMUNITY (DIE STEINSCHLEIFER) -->
-        <section id="community" class="section">
+        <!-- ABSCHLUSS-CTA -->
+        <section id="beitreten" class="section">
             <div class="container">
                 <div class="newsletter reveal">
                     <div class="newsletter__frame">
-                        <span class="section-head__numeral">VII</span>
                         <div class="ornament" style="margin-top: 16px;"><i></i><b></b><i></i></div>
-                        <h2 class="section-title">Die Steinschleifer</h2>
-                        <p style="margin-top: 16px;">Unsere Community für angewandte Mystik: Tritt unserem inneren Kreis bei und werde Teil unserer Show. Stelle deine Fragen und erhalte Zugriff auf exklusiven Bonus-Content.</p>
+                        <h2 class="section-title">Dein Stein wartet.</h2>
+                        <p style="margin-top: 16px;">Tritt unserem inneren Kreis bei und werde Teil unserer Show. Stelle deine Fragen und erhalte Zugriff auf exklusiven Bonus-Content.</p>
                         <div class="listen" style="margin-top: 28px;">
                             <a href="https://www.patreon.com/steinschleifer" target="_blank" rel="noopener" class="btn btn-primary">Jetzt auf Patreon beitreten</a>
-                            <a href="/steinschleifer/" class="btn">Alle 3 Stufen ansehen</a>
+                            <a href="/steinschleifer/" class="btn">Mehr über die Community</a>
+                        </div>
+                        <div class="hosts">
+                            <img src="images/web/filip.webp" alt="" width="44" height="44">
+                            <img src="images/web/jan.webp" alt="" width="44" height="44">
+                            <p>Mit <strong>Filip Strüven</strong> (DaStarchild) und <strong>Iraner Jones</strong></p>
                         </div>
                     </div>
                 </div>
@@ -469,10 +323,11 @@
                 <a href="https://www.tiktok.com/@sand.der.zeit" target="_blank" rel="noopener">TikTok</a>
             </div>
             <div class="footer-links">
+                <a href="/steinschleifer/">Die Steinschleifer</a>
                 <a href="mailto:info@sandderzeit.de">Kontakt</a>
-                <a href="imprint.html">Impressum</a>
-                <a href="datenschutz.html">Datenschutz</a>
-                <a href="agb.html">AGB</a>
+                <a href="/imprint.html">Impressum</a>
+                <a href="/datenschutz.html">Datenschutz</a>
+                <a href="/agb.html">AGB</a>
             </div>
             <p class="copyright">© 2026 Sand der Zeit. Alle Rechte vorbehalten.</p>
         </div>
